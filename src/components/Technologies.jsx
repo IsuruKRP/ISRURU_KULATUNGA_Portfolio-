@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { BiLogoJava } from 'react-icons/bi';
 import { FaNodeJs, FaHtml5, FaPhp, FaGitAlt, FaDocker } from 'react-icons/fa';
 import { RiReactjsLine, RiTailwindCssFill } from 'react-icons/ri';
-import { SiMongodb, SiExpress, SiTypescript, SiNestjs, SiPostgresql, SiNextdotjs } from 'react-icons/si';
+import { SiMongodb, SiExpress, SiTypescript, SiPostgresql, SiNextdotjs } from 'react-icons/si';
 import { DiCss3 } from 'react-icons/di';
 
 const techGroups = [
@@ -23,7 +23,6 @@ const techGroups = [
     color: '#7c3aed',
     items: [
       { icon: FaNodeJs,   name: 'Node.js',    color: '#68a063' },
-      { icon: SiNestjs,   name: 'NestJS',     color: '#e0234e' },
       { icon: SiExpress,  name: 'Express',    color: '#ffffff' },
       { icon: FaPhp,      name: 'PHP',        color: '#8892bf' },
       { icon: BiLogoJava, name: 'Java',       color: '#f89820' },

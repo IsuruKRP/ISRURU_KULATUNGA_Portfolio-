@@ -4,29 +4,29 @@ import { RiBriefcaseLine, RiCalendarLine, RiMapPinLine, RiCheckboxCircleLine } f
 const jobs = [
   {
     role: 'Full Stack Developer – Intern',
-    company: 'Kingteza Software Solutions PVT Ltd',
+    company: 'Biz Software Solutions PVT Ltd',
     location: 'Sri Lanka',
-    period: 'Dec 2024 – Jan 2026',
+    period: 'Dec 2024 – May 2026',
     current: false,
     color: '#818cf8',
   },
   {
-    role: 'Full Stack Developer – Intern',
+    role: 'Associate Full Stack Developer',
     company: 'Biz Software Solutions PVT Ltd',
     location: 'Sri Lanka',
-    period: 'Jan 2026 – Present',
+    period: 'Jun 2026 – Present',
     current: true,
     color: '#06b6d4',
   },
 ];
 
 const responsibilities = [
-  'Developed and maintained a full-stack ERP system to manage stock, distribution, inventory, manufacturing, sales, and finance operations.',
-  'Implemented frontend components using React and TypeScript to improve usability and system performance.',
-  'Built backend services using Node.js and NestJS, following RESTful API standards.',
-  'Designed and managed relational databases using PostgreSQL.',
-  'Collaborated with cross-functional teams to analyze requirements, fix bugs, and deliver features on time.',
-  'Used Git for version control and followed structured development workflows.',
+  'Developed a multi tenant ERP for inventory, purchasing, sales,accounting, and manufacturing.',
+  'Built React/TypeScript features using Ant Design and React Query for invoices, inventory, POS, and reports.',
+'Developed Node.js/Express.js APIs with TypeORM, implementing business logic, validation, authorization, and transactions.',
+'Designed PostgreSQL databases with 9 schemas and 100+ entities for core ERP operations.',
+'Implemented stock, GRNs, invoicing, double-entry accounting, approvals, and 300+ permissions.',
+'Worked with Firebase, Redis/BullMQ, Docker, GitHub Actions, and Datadog, resolving migration and TypeORM issues.',
 ];
 
 const containerVariants = {
@@ -149,7 +149,7 @@ const Experience = () => {
           <div className="mt-8 pt-6 border-t border-white/5">
             <p className="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-3">Tech Used</p>
             <div className="flex flex-wrap gap-2">
-              {['React', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Git', 'REST API'].map(t => (
+              {['React', 'TypeScript', 'Node.js', 'ExpressJS', 'PostgreSQL', 'Git', 'REST API'].map(t => (
                 <span key={t} className="tag text-[10px]">{t}</span>
               ))}
             </div>

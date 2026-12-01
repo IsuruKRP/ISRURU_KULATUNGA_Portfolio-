@@ -33,7 +33,7 @@ const Hero = () => {
               className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight mb-4"
             >
               Hi, I'm{' '}
-              <span className="gradient-text block sm:inline">Isuru Kulatunge</span>
+              <span className="gradient-text block sm:inline">Isuru Kulathunga</span>
             </motion.h1>
 
             <motion.p
@@ -113,7 +113,7 @@ const Hero = () => {
                  }}>
               <img
                 src={profilepic}
-                alt="Isuru Kulatunge"
+                alt="Isuru Kulathunga"
                 className="w-full h-full object-cover object-top"
               />
             </div>
@@ -136,7 +136,7 @@ const Hero = () => {
               transition={{ delay: 1.2, duration: 0.6 }}
               className="absolute -top-2 -right-2 glass rounded-xl px-3 py-2 text-xs font-semibold text-slate-300"
             >
-              🚀 1+ yr exp
+              🚀 2 yr exp
             </motion.div>
           </motion.div>
 

@@ -13,7 +13,7 @@ const education = [
     specialization: 'Specializing in Information Technology',
     institution: 'Sri Lanka Institute of Information Technology (SLIIT)',
     location: 'Sri Lanka',
-    period: '2022 – Present',
+    period: '2022 - 2026',
     current: true,
    
     icon: RiGraduationCapLine,

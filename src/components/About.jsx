@@ -4,14 +4,14 @@ import aboutImg from '../assets/about.jpg';
 import { RiUserLine, RiMapPinLine, RiMailLine, RiPhoneLine } from 'react-icons/ri';
 
 const stats = [
-  { value: '1+',  label: 'Years Experience' },
+  { value: '2',  label: 'Years Experience' },
   { value: '5+',  label: 'Projects Built' },
-  { value: '2',   label: 'Companies' },
+  { value: '1',   label: 'Companies' },
   { value: '10+', label: 'Technologies' },
 ];
 
 const info = [
-  { icon: RiUserLine,    text: 'Isuru Kulatunge' },
+  { icon: RiUserLine,    text: 'Isuru Kulathunga' },
   { icon: RiMapPinLine,  text: 'Matara, Sri Lanka' },
   { icon: RiMailLine,    text: 'isurukulathungaj@gmail.com' },
   { icon: RiPhoneLine,   text: '+94 71 778 0969' },
@@ -58,7 +58,7 @@ const About = () => {
             />
             {/* Floating card */}
             <div className="absolute -top-4 -right-8 glass rounded-xl p-3 text-center shadow-xl">
-              <p className="text-2xl font-bold gradient-text">1+</p>
+              <p className="text-2xl font-bold gradient-text">2</p>
               <p className="text-xs text-slate-400 mt-0.5">Years Exp.</p>
             </div>
           </div>

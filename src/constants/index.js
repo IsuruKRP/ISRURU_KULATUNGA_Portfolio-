@@ -1,6 +1,22 @@
-export const HERO_CONTENT = `I am a final year undergraduate student with over one year of experience as a Full Stack Developer Intern. Alongside my academic studies, I have developed strong skills in problem solving, critical thinking, and effective communication through hands on industry experience. I am passionate about learning, continuously improving my technical abilities, and applying my knowledge to real world challenges.`;
+export const HERO_CONTENT = `I am a BSc (Hons) Information Technology graduate with
+two years of hands on experience as  Software Engineer
+Intern and Associate Software Engineer. I have developed strong problem solving, critical
+thinking, and communication skills through academic and
+industry experience, including hands on involvement in ERP
+software development. I am passionate about continuous
+learning, strengthening my technical expertise, and
+applying my knowledge to real world software
+development challenges`;
 
-export const ABOUT_TEXT = `I am a final year undergraduate student with over one year of experience as a Full Stack Developer Intern. Alongside my academic studies, I have developed strong skills in problem solving, critical thinking, and effective communication through hands on industry experience. I am passionate about learning, continuously improving my technical abilities, and applying my knowledge to real world challenges.`;
+export const ABOUT_TEXT = `I am a BSc (Hons) Information Technology graduate with
+two years of hands on experience as a Software Engineer
+Intern and Associate Software Engineer. I have developed strong problem solving, critical
+thinking, and communication skills through academic and
+industry experience, including hands on involvement in ERP
+software development. I am passionate about continuous
+learning, strengthening my technical expertise, and
+applying my knowledge to real world software
+development challenges`;
 
 export const CONTACT = {
   address: 'Hewana, Polgahamulla, Matara, Sri Lanka',
