@@ -42,7 +42,7 @@ const Hero = () => {
               style={{ color: '#a78bfa' }}
             >
               <span className="text-slate-400 font-mono text-sm mr-2">&gt;_</span>
-              Full Stack Developer
+              Full Stack Developer |  Software Engineer
             </motion.p>
 
             <motion.p
