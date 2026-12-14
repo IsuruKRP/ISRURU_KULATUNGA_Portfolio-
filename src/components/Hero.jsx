@@ -51,6 +51,7 @@ const Hero = () => {
             >
               {HERO_CONTENT}
             </motion.p>
+            
 
             <motion.div
               variants={fadeUp(0.4)}
