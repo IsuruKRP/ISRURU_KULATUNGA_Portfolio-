@@ -51,7 +51,7 @@ const Hero = () => {
             >
               {HERO_CONTENT}
             </motion.p>
-            
+
 
             <motion.div
               variants={fadeUp(0.4)}
@@ -137,7 +137,7 @@ const Hero = () => {
               transition={{ delay: 1.2, duration: 0.6 }}
               className="absolute -top-2 -right-2 glass rounded-xl px-3 py-2 text-xs font-semibold text-slate-300"
             >
-              🚀 2 yr exp
+              🚀 2 yrs exp
             </motion.div>
           </motion.div>
 
