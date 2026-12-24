@@ -18,7 +18,13 @@ learning, strengthening my technical expertise, and
 applying my knowledge to real world software
 development challenges`;
 
-export const CONTACT = {
+export interface ContactInfo {
+  address: string;
+  phoneNo: string;
+  email: string;
+}
+
+export const CONTACT: ContactInfo = {
   address: 'Hewana, Polgahamulla, Matara, Sri Lanka',
   phoneNo:  '+94 71 778 0969',
   email:    'isurukulathungaj@gmail.com',

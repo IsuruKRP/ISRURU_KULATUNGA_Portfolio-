@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -7,10 +7,20 @@ import {
   useSpring,
   useMotionValue,
   useMotionTemplate,
+  type Variants,
 } from 'framer-motion';
 import { RiBriefcaseLine, RiCalendarLine, RiMapPinLine, RiCheckboxCircleLine } from 'react-icons/ri';
 
-const jobs = [
+interface Job {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  current: boolean;
+  color: string;
+}
+
+const jobs: Job[] = [
   {
     role: 'Full Stack Developer – Intern',
     company: 'Biz Software Solutions PVT Ltd',
@@ -40,7 +50,7 @@ const responsibilities = [
 
 const techStack = ['React', 'TypeScript', 'Node.js', 'ExpressJS', 'PostgreSQL', 'Git', 'JSON-RPC','REDIS'];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -48,7 +58,7 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, x: -16, y: 6 },
   visible: {
     opacity: 1,
@@ -58,14 +68,14 @@ const itemVariants = {
   },
 };
 
-const techContainerVariants = {
+const techContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.04, delayChildren: 0.25 },
   },
 };
 
-const techVariants = {
+const techVariants: Variants = {
   hidden: { opacity: 0, scale: 0.85, y: 8 },
   visible: {
     opacity: 1,
@@ -77,8 +87,8 @@ const techVariants = {
 
 const Experience = () => {
   const [selectedIndex, setSelectedIndex] = useState(1);
-  const timelineRef = useRef(null);
-  const panelRef = useRef(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const isPanelInView = useInView(panelRef, { once: true, amount: 0.2 });
 
   const { scrollYProgress } = useScroll({
@@ -92,7 +102,7 @@ const Experience = () => {
   const activeJob = jobs[selectedIndex];
   const spotlightBg = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, ${activeJob.color}18, transparent 70%)`;
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);

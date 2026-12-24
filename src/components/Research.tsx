@@ -1,7 +1,26 @@
 import { motion } from 'framer-motion';
+import type { IconType } from 'react-icons';
 import { RiArticleLine, RiMicLine, RiAwardLine, RiCalendarLine, RiBookOpenLine, RiExternalLinkLine } from 'react-icons/ri';
 
-const publication = {
+interface Publication {
+  title: string;
+  conference: string;
+  conferenceFullName: string;
+  type: string;
+  status: string;
+  year: string;
+  description: string;
+  keywords: string[];
+}
+
+interface ResearchBadge {
+  icon: IconType;
+  text: string;
+  color: string;
+  bg: string;
+}
+
+const publication: Publication = {
   title: 'AI Driven Platform for Handwriting Based ADHD Detection for Children',
   conference: 'ICHORA 2026',
   conferenceFullName: 'International Conference on Human-Computer Interaction and Research Applications',
@@ -13,7 +32,7 @@ const publication = {
   keywords: ['AI', 'ADHD Detection', 'Handwriting Analysis', 'Machine Learning', 'Child Health', 'HCI'],
 };
 
-const badges = [
+const badges: ResearchBadge[] = [
   { icon: RiAwardLine,    text: 'Accepted',          color: '#10b981', bg: '#10b98115' },
   { icon: RiMicLine,      text: 'Oral Presentation', color: '#f59e0b', bg: '#f59e0b15' },
   { icon: RiCalendarLine, text: 'ICHORA 2026',        color: '#7c3aed', bg: '#7c3aed15' },

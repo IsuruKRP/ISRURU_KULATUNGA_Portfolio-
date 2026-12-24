@@ -1,5 +1,4 @@
-/* eslint-disable react/prop-types */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -14,7 +13,25 @@ import Music from '../assets/Music.webp';
 import ODA from '../assets/ODA.webp';
 import FYP from '../assets/projects/Research project.png';
 
-const projects = [
+interface ProjectItem {
+  id: number;
+  name: string;
+  shortDesc: string;
+  longDesc: string;
+  image: string;
+  tags: string[];
+  github: string;
+  live?: string | null;
+  color: string;
+}
+
+interface ProjectCardProps {
+  project: ProjectItem;
+  index: number;
+  onSelect: (project: ProjectItem) => void;
+}
+
+const projects: ProjectItem[] = [
   {
     id: 0,
     name: 'AI-Driven Gamified Platform for Multimodal ADHD Diagnosis and Attention Enhancement  ',
@@ -63,7 +80,7 @@ const projects = [
   },
 ];
 
-const ProjectCard = ({ project, index, onSelect }) => {
+const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
   const [hovered, setHovered] = useState(false);
 
   const rawX = useMotionValue(0);
@@ -75,7 +92,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
   const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [6, -6]), { stiffness: 220, damping: 20 });
   const spotlight = useMotionTemplate`radial-gradient(280px circle at ${spotX}px ${spotY}px, ${project.color}22, transparent 70%)`;
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -222,11 +239,11 @@ const ProjectCard = ({ project, index, onSelect }) => {
 };
 
 const Project = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
     };
     window.addEventListener('keydown', onKeyDown);

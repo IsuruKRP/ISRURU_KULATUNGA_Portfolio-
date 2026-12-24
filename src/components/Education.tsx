@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import type { IconType } from 'react-icons';
 import {
   RiGraduationCapLine,
   RiCalendarLine,
@@ -7,7 +8,20 @@ import {
   RiBookOpenLine,
 } from 'react-icons/ri';
 
-const education = [
+interface EducationItem {
+  degree: string;
+  specialization: string | null;
+  institution: string;
+  location: string;
+  period?: string | null;
+  current: boolean;
+  color: string;
+  icon: IconType;
+  badge?: string;
+  detail?: string | null;
+}
+
+const education: EducationItem[] = [
   {
     degree: 'BSc (Hons) in Information Technology',
     specialization: 'Specializing in Information Technology',
@@ -15,7 +29,7 @@ const education = [
     location: 'Sri Lanka',
     period: '2022 - 2026',
     current: true,
-   
+    color: '#7c3aed',
     icon: RiGraduationCapLine,
     badge: 'Current',
     detail: null,

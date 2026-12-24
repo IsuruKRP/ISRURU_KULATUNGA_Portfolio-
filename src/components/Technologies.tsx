@@ -1,11 +1,24 @@
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
+import type { IconType } from 'react-icons';
 import { BiLogoJava } from 'react-icons/bi';
 import { FaNodeJs, FaHtml5, FaPhp, FaGitAlt, FaDocker } from 'react-icons/fa';
 import { RiReactjsLine, RiTailwindCssFill } from 'react-icons/ri';
 import { SiMongodb, SiExpress, SiTypescript, SiPostgresql, SiNextdotjs } from 'react-icons/si';
 import { DiCss3 } from 'react-icons/di';
 
-const techGroups = [
+interface TechItem {
+  icon: IconType;
+  name: string;
+  color: string;
+}
+
+interface TechGroup {
+  category: string;
+  color: string;
+  items: TechItem[];
+}
+
+const techGroups: TechGroup[] = [
   {
     category: 'Frontend',
     color: '#06b6d4',
@@ -40,7 +53,7 @@ const techGroups = [
   },
 ];
 
-const iconVariants = (duration) => ({
+const iconVariants = (duration: number): Variants => ({
   initial: { y: 0 },
   animate: {
     y: [-6, 6],

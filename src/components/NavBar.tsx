@@ -5,10 +5,16 @@ import {
   useScroll,
   useSpring,
   useMotionValueEvent,
+  type Variants,
 } from 'framer-motion';
 import { RiMenu3Line, RiCloseLine, RiCodeSSlashLine } from 'react-icons/ri';
 
-const links = [
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+const links: NavLink[] = [
   { label: 'Home',       href: '#home' },
   { label: 'About',      href: '#about' },
   { label: 'Education',  href: '#education' },
@@ -19,7 +25,7 @@ const links = [
   { label: 'Contact',    href: '#contact' },
 ];
 
-const drawerListVariants = {
+const drawerListVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -27,7 +33,7 @@ const drawerListVariants = {
   },
 };
 
-const drawerItemVariants = {
+const drawerItemVariants: Variants = {
   hidden: { opacity: 0, x: 24 },
   visible: {
     opacity: 1,

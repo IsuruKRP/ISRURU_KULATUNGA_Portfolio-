@@ -1,6 +1,5 @@
 /* ── background gradient orbs for the whole app ── */
 import './index.css';
-import { useState, useEffect } from 'react';
 import NavBar from './components/NavBar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -12,14 +11,6 @@ import Contact from './components/Contact';
 import Education from './components/Education';
 
 const App = () => {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
     <div className="relative overflow-x-hidden noise">
       {/* ── Ambient background orbs ── */}
@@ -39,7 +30,7 @@ const App = () => {
              }} />
       </div>
 
-      <NavBar scrolled={scrolled} />
+      <NavBar />
 
       <main>
         <section id="home"><Hero /></section>

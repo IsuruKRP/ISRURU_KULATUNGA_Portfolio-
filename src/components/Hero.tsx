@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import {
   motion,
   AnimatePresence,
   useMotionValue,
   useSpring,
   useTransform,
+  type Variants,
 } from 'framer-motion';
 import { HERO_CONTENT } from '../constants';
 import profilepic from '../assets/Isuru5.png';
@@ -16,7 +17,7 @@ const roles = [
   'BSc (Hons) IT Graduate',
 ];
 
-const fadeUp = (delay = 0) => ({
+const fadeUp = (delay = 0): Variants => ({
   hidden:  { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay, ease: 'easeOut' } },
 });
@@ -27,7 +28,7 @@ const useMagnetic = (strength = 0.28) => {
   const x = useSpring(rawX, { stiffness: 260, damping: 18 });
   const y = useSpring(rawY, { stiffness: 260, damping: 18 });
 
-  const onMouseMove = (e) => {
+  const onMouseMove = (e: MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     rawX.set((e.clientX - (rect.left + rect.width / 2)) * strength);
     rawY.set((e.clientY - (rect.top + rect.height / 2)) * strength);
@@ -64,7 +65,7 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const handleHeroMouseMove = (e) => {
+  const handleHeroMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
     mouseY.set((e.clientY - rect.top) / rect.height - 0.5);

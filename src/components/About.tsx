@@ -1,16 +1,27 @@
 import { motion } from 'framer-motion';
 import { ABOUT_TEXT } from '../constants';
 import aboutImg from '../assets/about.jpg';
+import type { IconType } from 'react-icons';
 import { RiUserLine, RiMapPinLine, RiMailLine, RiPhoneLine } from 'react-icons/ri';
 
-const stats = [
+interface StatItem {
+  value: string;
+  label: string;
+}
+
+interface InfoItem {
+  icon: IconType;
+  text: string;
+}
+
+const stats: StatItem[] = [
   { value: '2',  label: 'Years Experience' },
   { value: '5+',  label: 'Projects Built' },
   { value: '1',   label: 'Companies' },
   { value: '10+', label: 'Technologies' },
 ];
 
-const info = [
+const info: InfoItem[] = [
   { icon: RiUserLine,    text: 'Isuru Kulathunga' },
   { icon: RiMapPinLine,  text: 'Matara, Sri Lanka' },
   { icon: RiMailLine,    text: 'isurukulathungaj@gmail.com' },

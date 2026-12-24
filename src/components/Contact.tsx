@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import {
   motion,
   AnimatePresence,
   useMotionValue,
   useMotionTemplate,
+  type Variants,
 } from 'framer-motion';
 import { CONTACT } from '../constants';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFacebook, faTwitter, faInstagram, faLinkedin, faGithub } from '@fortawesome/free-brands-svg-icons';
+import type { IconType } from 'react-icons';
 import {
   RiMapPinLine,
   RiPhoneLine,
@@ -17,7 +20,22 @@ import {
   RiCheckLine,
 } from 'react-icons/ri';
 
-const contactItems = [
+interface ContactItem {
+  icon: IconType;
+  label: string;
+  value: string;
+  href: string | null;
+  copyable?: boolean;
+}
+
+interface SocialItem {
+  icon: IconDefinition;
+  href: string;
+  color: string;
+  label: string;
+}
+
+const contactItems: ContactItem[] = [
   {
     icon: RiMapPinLine,
     label: 'Location',
@@ -39,7 +57,7 @@ const contactItems = [
   },
 ];
 
-const socials = [
+const socials: SocialItem[] = [
   { icon: faFacebook,  href: 'https://www.facebook.com/share/1Er1upNqGL/',                  color: '#1877f2', label: 'Facebook'  },
   { icon: faTwitter,   href: 'https://twitter.com/isurukulathung1',                          color: '#1da1f2', label: 'Twitter'   },
   { icon: faInstagram, href: 'https://www.instagram.com/isuru_k25?igsh=MW1yOXA3ZWpqdGxlcA==', color: '#e4405f', label: 'Instagram' },
@@ -47,12 +65,12 @@ const socials = [
   { icon: faGithub,    href: 'https://github.com/IsuruKRP',                                  color: '#f0f6fc', label: 'GitHub'    },
 ];
 
-const leftContainerVariants = {
+const leftContainerVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
 };
 
-const leftItemVariants = {
+const leftItemVariants: Variants = {
   hidden: { opacity: 0, x: -30 },
   visible: {
     opacity: 1,
@@ -69,7 +87,7 @@ const Contact = () => {
   const mouseY = useMotionValue(0);
   const spotlight = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(124, 58, 237, 0.16), transparent 70%)`;
 
-  const handleCardMouseMove = (e) => {
+  const handleCardMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
